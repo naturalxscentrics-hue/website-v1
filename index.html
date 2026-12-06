@@ -87,6 +87,33 @@
       gtag("config", "G-9S7PGG156S");
     </script>
     <link rel="stylesheet" href="./styles.css?v=42" />
+    <style>
+      .home-featured-shop { scroll-margin-top: 6rem; }
+      .home-featured-meta { color: #51483d; margin: .35rem 0 0; font-size: .9rem; }
+      .home-featured-shop .section-heading { margin-bottom: 1.35rem; }
+      .home-featured-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.9rem, 2vw, 1.4rem); }
+      .home-featured-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; background: #fffaf1; color: #222720; border: 1px solid #d9cdba; border-radius: 1.15rem; }
+      .home-featured-card:first-child { border-color: #8b683e; }
+      .home-featured-image { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 3; background: #efdfc9; }
+      .home-featured-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+      .home-featured-image--scrub img { position: absolute; inset: auto 0 auto auto; top: 47%; width: 185%; max-width: none; height: auto; transform: translateY(-50%); }
+      .home-featured-copy { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: .7rem; padding: clamp(.9rem, 2vw, 1.4rem); }
+      .home-featured-copy h3 { font-size: clamp(1.05rem, 2vw, 1.33rem); line-height: 1.25; margin: 0; }
+      .home-featured-copy p { margin: 0; }
+      .home-featured-copy .home-featured-price { font-weight: 700; color: #254339; }
+      .home-featured-copy .button { margin-top: auto; min-height: 44px; text-align: center; }
+      .home-featured-other { margin: 1.15rem 0 0; }
+      .home-featured-other a { text-decoration: underline; text-underline-offset: .2em; }
+      @media (max-width: 800px) and (min-width: 601px) { .home-featured-copy .button { padding-inline: .7rem; } }
+      @media (max-width: 600px) {
+        .home-featured-grid { grid-template-columns: minmax(0, 1fr); }
+        .home-featured-card:not(:first-child) { display: grid; grid-template-columns: minmax(0, 34%) minmax(0, 1fr); }
+        .home-featured-card:not(:first-child) .home-featured-image { aspect-ratio: auto; min-height: 8.25rem; }
+        .home-featured-card:not(:first-child) .home-featured-copy .button { padding-inline: .75rem; }
+        .home-featured-image--scrub img { width: 200%; }
+      }
+      @media (max-width: 360px) { .home-featured-card:not(:first-child) { display: flex; } .home-featured-card:not(:first-child) .home-featured-image { aspect-ratio: 4 / 3; } }
+    </style>
   </head>
   <body data-page="home">
     <div class="site-bg"></div>
@@ -134,8 +161,8 @@
               sugar scrubs, and soaps for simple routines you can stick with.
             </p>
             <div class="hero-actions">
-              <a class="button button-primary" href="./about.html">Meet the Woman Behind the Brand</a>
-              <a class="button button-secondary" href="./shop-by-scent.html">Shop body butter &amp; scrub sets</a>
+              <a class="button button-primary" href="#featured-body-care">Shop body butter &amp; scrub sets</a>
+              <a class="button button-secondary" href="./about.html">Meet Tiffany</a>
             </div>
           </div>
 
@@ -151,6 +178,50 @@
               <span>Tiffany Palmer, founder of Natural XScentrics</span>
             </div>
           </div>
+        </section>
+
+        <section class="section home-featured-shop" id="featured-body-care" aria-labelledby="featured-body-care-title">
+          <div class="section-heading">
+            <p class="eyebrow">Shop Gentle Woods</p>
+            <h2 id="featured-body-care-title">Your body care, in two simple steps.</h2>
+            <p class="home-featured-meta">Choose the matching set or shop each product on its own.</p>
+          </div>
+          <div class="home-featured-grid">
+            <article class="home-featured-card">
+              <div class="home-featured-image">
+                <img src="./assets/gentle-woods-featured-photo.svg" alt="Gentle Woods body butter and sugar scrub jars side by side" width="760" height="533" loading="lazy" decoding="async" />
+              </div>
+              <div class="home-featured-copy">
+                <h3>Gentle Woods Butter + Scrub Set</h3>
+                <p>One body butter and one matching sugar scrub.</p>
+                <p class="home-featured-price">$35</p>
+                <a class="button button-primary" href="https://natural-xscentrics.square.site/product/gentle-woods-butter-scrub-set/ZGL4KPDYZ7DB5N2X2DZNIZ3U">Shop the matching set</a>
+              </div>
+            </article>
+            <article class="home-featured-card">
+              <div class="home-featured-image">
+                <img src="./assets/bb-gentle-woods-edu.jpg" alt="Gentle Woods Body Butter jar" width="1559" height="1559" loading="lazy" decoding="async" />
+              </div>
+              <div class="home-featured-copy">
+                <h3>Gentle Woods Body Butter</h3>
+                <p>Rich body butter for after your shower.</p>
+                <p class="home-featured-price">$20</p>
+                <a class="button button-primary" href="https://natural-xscentrics.square.site/product/gentle-woods-body-butter/3EXSFAYCZGOHVX7ELUY7YNP7">Shop body butter</a>
+              </div>
+            </article>
+            <article class="home-featured-card">
+              <div class="home-featured-image home-featured-image--scrub">
+                <img src="./assets/gentle-woods-featured-photo.svg" alt="Close-up of the Gentle Woods Sugar Scrub jar" width="760" height="533" loading="lazy" decoding="async" />
+              </div>
+              <div class="home-featured-copy">
+                <h3>Gentle Woods Sugar Scrub</h3>
+                <p>A rinse-off scrub for your body-care routine.</p>
+                <p class="home-featured-price">$20</p>
+                <a class="button button-primary" href="https://natural-xscentrics.square.site/product/gentle-woods-sugar-scrub/CAUMVC5UFQ5BUKO7ZJUNQD3Y">Shop sugar scrub</a>
+              </div>
+            </article>
+          </div>
+          <p class="home-featured-other"><a href="./shop-by-scent.html">Explore more body butter and scrub scents</a></p>
         </section>
 
         <section class="metric-band experience-strip">
